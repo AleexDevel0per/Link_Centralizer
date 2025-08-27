@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Libertinus+Math&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "League Spartan", sans-serif;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #1C1C1E;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+/* --- SEÇÃO DO PERFIL E AVATAR --- */
+
+.terminal-cursor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0F0F0F; /* Fundo preto pra parecer um terminal */
+    border: 3px solid #8B5CF6; /* Roxo principal da sua paleta */
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px auto; /* Centraliza horizontalmente e dá espaçamento */
+}
+
+.terminal-cursor span {
+    font-size: 80px;
+    font-weight: bold;
+    color: #8B5CF6; /* Roxo principal da sua paleta */
+    animation: blink 1s infinite; /* A mágica da animação */
+}
+
+/* Animação de piscar */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+
+/* --- SEÇÃO DOS LINKS E BORDAS GRADIENTE --- */
+
+main a {
+    display: block;
+    /* O link em si não terá cor de fundo, será transparente */
+    background-color: transparent; 
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 1rem;
+    margin: 1rem auto;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    border-radius: 8px;
+    position: relative; /* Essencial para os pseudo-elementos */
+    z-index: 1;
+    border: none; /* Removemos a borda para não interferir */
+}
+
+/* Camada 1: O gradiente (ficará no fundo de tudo) */
+main a::before {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    right: 0; 
+    bottom: 0;
+    border-radius: 8px; /* Mesmo raio de borda do link */
+    z-index: -2; /* Enviamos para o fundo */
+
+    /* Começa invisível e tem a transição */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+/* Camada 2: A "tampa" de cor sólida (ficará no meio) */
+main a::after {
+    content: '';
+    position: absolute;
+    /* Ficará 2px para dentro, criando a borda */
+    top: 2px; 
+    left: 2px; 
+    right: 2px; 
+    bottom: 2px;
+    background-color: #2a2a2d; /* Cor do interior do botão */
+    border-radius: 6px; /* Raio de borda um pouco menor (8px - 2px) */
+    z-index: -1; /* Fica entre o gradiente e o texto */
+}
+
+/* No hover, a camada de gradiente (::before) se torna visível */
+main a:hover::before {
+    opacity: 1;
+}
+
+/* Gradientes para cada link aplicados à camada de fundo */
+.portfolio::before {
+    background: linear-gradient(to right, #8B5CF6, #4F46E5);
+}
+
+.github::before {
+    background: linear-gradient(to right, #333, #ccc);
+}
+
+.linkedin::before {
+    background: linear-gradient(to right, #004182, #0A66C2);
+}
+
+.instagram::before {
+    background: linear-gradient(to right, #833ab4, #fd1d1d, #fcb045);
+}
+
+.whatsapp::before {
+    background: linear-gradient(to right, #128C7E, #25D366);
+}
+
+
+/* --- ESTILOS GERAIS DO CARD E TEXTOS --- */
+
+.card { 
+    padding: 50px; 
+    background-color: #0F0F0F; 
+    border-radius: 30px; 
+    transition: all 0.2s ease; 
+    border: 2px solid transparent; 
+}
+
+.card:hover { 
+    border: 2px solid #444; 
+}
+
+h1 { font-size: 50px; }
+p { font-size: 25px; }
+hr { margin: 20px; border-color: #333; }
+
+h1, h2, p { 
+    padding: 10px; 
+    color: #FFFFFF; 
+    text-align: center; 
+}
+
+span { 
+    font-weight: 300; 
+}
+
+footer p { 
+    margin-top: 10px;
+    color: #606770; 
+    font-size: 15px; 
+}
+
+/* A regra antiga para .Profile img foi removida pois não é mais necessária */
